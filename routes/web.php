@@ -6,6 +6,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
 // Halaman utama diarahkan ke daftar buku
 Route::get('/', function () {
@@ -30,6 +31,11 @@ Route::middleware('auth')->group(function () {
 
     // Data anggota
     Route::get('/members', [MemberController::class, 'index']);
+
+    // Pengelolaan pengguna khusus Admin
+    Route::get('/users', [UserController::class, 'index'])
+        ->middleware('can:manage-users')
+        ->name('users.index');
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
